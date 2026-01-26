@@ -40,10 +40,10 @@ export default function Navigation() {
           {/* Logo */}
           <button
             onClick={() => scrollToSection('hero')}
-            className="flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-[#b8a9ff]/50 focus:ring-offset-2 focus:ring-offset-[#0a1128] rounded"
+            className="flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-[#b8a9ff]/50 focus:ring-offset-2 focus:ring-offset-[#0a1128] rounded font-bold text-xl text-[#f0f4f8] hover:text-[#b8a9ff] transition-colors"
             aria-label="SleepoverZz – til forsiden"
           >
-            <img src="/logo.png" alt="SleepoverZz" className="h-12 w-auto" />
+            Sleepover<span className="text-[#b8a9ff]">Zz</span>
           </button>
 
           {/* Desktop Navigation */}
