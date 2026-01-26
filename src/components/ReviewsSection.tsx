@@ -1,14 +1,15 @@
 import { Star, Quote } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useI18n } from '@/contexts/I18nContext';
 
 interface Review {
   id: number;
   name: string;
   avatar: string;
   rating: number;
-  review: string;
-  product: string;
-  date: string;
+  reviewKey: string;
+  productKey: string;
+  dateKey: string;
 }
 
 const reviews: Review[] = [
@@ -17,58 +18,59 @@ const reviews: Review[] = [
     name: 'Sarah M.',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah',
     rating: 5,
-    review: "This hoodie changed my life! I literally never want to take it off. It's like being wrapped in a warm hug all day long.",
-    product: 'Midnight Dreams Hoodie',
-    date: '2 days ago',
+    reviewKey: 'reviews.reviews.review1',
+    productKey: 'products.midnightDreams.name',
+    dateKey: 'reviews.dates.daysAgo',
   },
   {
     id: 2,
     name: 'Alex K.',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Alex',
     rating: 5,
-    review: 'Best purchase ever! The quality is incredible and the oversized fit is perfect. I bought three more!',
-    product: 'Cloud Nine Hoodie',
-    date: '1 week ago',
+    reviewKey: 'reviews.reviews.review2',
+    productKey: 'products.cloudNine.name',
+    dateKey: 'reviews.dates.weekAgo',
   },
   {
     id: 3,
     name: 'Jamie L.',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Jamie',
     rating: 5,
-    review: 'As someone who works from home, this hoodie is my uniform now. Comfortable, stylish, and so cozy!',
-    product: 'Starlight Comfort Hoodie',
-    date: '3 days ago',
+    reviewKey: 'reviews.reviews.review3',
+    productKey: 'products.starlightComfort.name',
+    dateKey: 'reviews.dates.daysAgo',
   },
   {
     id: 4,
     name: 'Morgan P.',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Morgan',
     rating: 5,
-    review: 'The fabric is so soft and the fit is amazing. I feel like I'm floating on clouds. 10/10 recommend!',
-    product: 'Twilight Purple Hoodie',
-    date: '5 days ago',
+    reviewKey: 'reviews.reviews.review4',
+    productKey: 'products.twilightPurple.name',
+    dateKey: 'reviews.dates.daysAgo',
   },
   {
     id: 5,
     name: 'Taylor R.',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Taylor',
     rating: 5,
-    review: 'Finally found the perfect hoodie! The oversized fit is exactly what I wanted. Worth every penny.',
-    product: 'Aurora Blanket Hoodie',
-    date: '1 week ago',
+    reviewKey: 'reviews.reviews.review5',
+    productKey: 'products.auroraBlanket.name',
+    dateKey: 'reviews.dates.weekAgo',
   },
   {
     id: 6,
     name: 'Casey W.',
     avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Casey',
     rating: 5,
-    review: 'This is not just a hoodie, it's a lifestyle. I'm obsessed with how comfortable and stylish it is!',
-    product: 'Cosmic Black Hoodie',
-    date: '4 days ago',
+    reviewKey: 'reviews.reviews.review6',
+    productKey: 'products.cosmicBlack.name',
+    dateKey: 'reviews.dates.daysAgo',
   },
 ];
 
 export default function ReviewsSection() {
+  const { t } = useI18n();
   const [visibleReviews, setVisibleReviews] = useState<number[]>([]);
 
   useEffect(() => {
@@ -100,14 +102,14 @@ export default function ReviewsSection() {
         <div className="text-center mb-20">
           <div className="inline-block mb-4">
             <span className="text-[#b8a9ff] text-sm font-semibold tracking-widest uppercase px-4 py-2 bg-[#b8a9ff]/10 rounded-full border border-[#b8a9ff]/30">
-              Customer Love
+              {t('reviews.badge')}
             </span>
           </div>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#f0f4f8] mb-6">
-            What Our <span className="text-[#b8a9ff]">Cozy Community</span> Says
+            {t('reviews.title')} <span className="text-[#b8a9ff]">{t('reviews.titleHighlight')}</span> {t('reviews.titleEnd')}
           </h2>
           <p className="text-lg sm:text-xl text-[#f0f4f8]/70 max-w-3xl mx-auto">
-            Join thousands of happy customers who've discovered their perfect comfort companion
+            {t('reviews.description')}
           </p>
         </div>
 
@@ -142,13 +144,15 @@ export default function ReviewsSection() {
 
               {/* Review Text */}
               <p className="text-[#f0f4f8]/80 leading-relaxed mb-6 italic">
-                "{review.review}"
+                "{t(review.reviewKey)}"
               </p>
 
               {/* Footer */}
               <div className="pt-4 border-t border-[#b8a9ff]/10">
-                <p className="text-sm text-[#b8a9ff] font-semibold">{review.product}</p>
-                <p className="text-xs text-[#f0f4f8]/50 mt-1">{review.date}</p>
+                <p className="text-sm text-[#b8a9ff] font-semibold">{t(review.productKey)}</p>
+                <p className="text-xs text-[#f0f4f8]/50 mt-1">
+                  {review.id === 2 || review.id === 5 ? t('reviews.dates.weekAgo') : review.id === 1 ? `2 ${t('reviews.dates.daysAgo')}` : review.id === 3 ? `3 ${t('reviews.dates.daysAgo')}` : review.id === 4 ? `5 ${t('reviews.dates.daysAgo')}` : `4 ${t('reviews.dates.daysAgo')}`}
+                </p>
               </div>
 
               {/* Quote Icon */}
@@ -159,23 +163,6 @@ export default function ReviewsSection() {
           ))}
         </div>
 
-        {/* Trust Badges */}
-        <div className="mt-20 flex flex-wrap justify-center items-center gap-8">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-[#b8a9ff] mb-1">4.9/5.0</div>
-            <div className="text-sm text-[#f0f4f8]/60">Average Rating</div>
-          </div>
-          <div className="h-12 w-px bg-[#b8a9ff]/20" />
-          <div className="text-center">
-            <div className="text-3xl font-bold text-[#b8a9ff] mb-1">10,000+</div>
-            <div className="text-sm text-[#f0f4f8]/60">Happy Customers</div>
-          </div>
-          <div className="h-12 w-px bg-[#b8a9ff]/20" />
-          <div className="text-center">
-            <div className="text-3xl font-bold text-[#b8a9ff] mb-1">98%</div>
-            <div className="text-sm text-[#f0f4f8]/60">Would Recommend</div>
-          </div>
-        </div>
       </div>
     </section>
   );

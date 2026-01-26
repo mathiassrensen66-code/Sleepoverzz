@@ -1,45 +1,47 @@
 import { Moon, Cloud, Sparkles, Heart, Shield, Zap } from 'lucide-react';
-
-const features = [
-  {
-    icon: Moon,
-    title: 'Night Mode Fabric',
-    description: 'Temperature-regulating material that keeps you cozy all night long',
-    color: '#b8a9ff',
-  },
-  {
-    icon: Cloud,
-    title: 'Cloud-Soft Interior',
-    description: 'Brushed fleece lining that feels like sleeping on clouds',
-    color: '#d4c9ff',
-  },
-  {
-    icon: Sparkles,
-    title: 'Dream Pockets',
-    description: 'Oversized kangaroo pockets perfect for snacks, phones, or just warming your hands',
-    color: '#b8a9ff',
-  },
-  {
-    icon: Heart,
-    title: 'Self-Care Design',
-    description: 'Crafted with mental wellness in mind - comfort is self-care',
-    color: '#d4c9ff',
-  },
-  {
-    icon: Shield,
-    title: 'Lifetime Cozy',
-    description: 'Premium quality that lasts through countless cozy nights',
-    color: '#b8a9ff',
-  },
-  {
-    icon: Zap,
-    title: 'Instant Comfort',
-    description: 'Feel the difference the moment you slip it on',
-    color: '#d4c9ff',
-  },
-];
+import { useI18n } from '@/contexts/I18nContext';
 
 export default function FeaturesSection() {
+  const { t } = useI18n();
+  
+  const features = [
+    {
+      icon: Moon,
+      titleKey: 'features.nightMode.title',
+      descriptionKey: 'features.nightMode.description',
+      color: '#b8a9ff',
+    },
+    {
+      icon: Cloud,
+      titleKey: 'features.cloudSoft.title',
+      descriptionKey: 'features.cloudSoft.description',
+      color: '#d4c9ff',
+    },
+    {
+      icon: Sparkles,
+      titleKey: 'features.dreamPockets.title',
+      descriptionKey: 'features.dreamPockets.description',
+      color: '#b8a9ff',
+    },
+    {
+      icon: Heart,
+      titleKey: 'features.selfCare.title',
+      descriptionKey: 'features.selfCare.description',
+      color: '#d4c9ff',
+    },
+    {
+      icon: Shield,
+      titleKey: 'features.lifetime.title',
+      descriptionKey: 'features.lifetime.description',
+      color: '#b8a9ff',
+    },
+    {
+      icon: Zap,
+      titleKey: 'features.instant.title',
+      descriptionKey: 'features.instant.description',
+      color: '#d4c9ff',
+    },
+  ];
   return (
     <section
       className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden"
@@ -58,14 +60,14 @@ export default function FeaturesSection() {
         <div className="text-center mb-20">
           <div className="inline-block mb-4">
             <span className="text-[#b8a9ff] text-sm font-semibold tracking-widest uppercase px-4 py-2 bg-[#b8a9ff]/10 rounded-full border border-[#b8a9ff]/30">
-              Why SleepoverZz
+              {t('features.badge')}
             </span>
           </div>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#f0f4f8] mb-6">
-            Engineered for <span className="text-[#b8a9ff]">Ultimate Comfort</span>
+            {t('features.title')} <span className="text-[#b8a9ff]">{t('features.titleHighlight')}</span>
           </h2>
           <p className="text-lg sm:text-xl text-[#f0f4f8]/70 max-w-3xl mx-auto">
-            Every detail is designed to wrap you in the perfect blend of style, comfort, and quality
+            {t('features.description')}
           </p>
         </div>
 
@@ -94,10 +96,10 @@ export default function FeaturesSection() {
 
                 {/* Content */}
                 <h3 className="text-2xl font-bold text-[#f0f4f8] mb-3 group-hover:text-[#b8a9ff] transition-colors duration-300">
-                  {feature.title}
+                  {t(feature.titleKey)}
                 </h3>
                 <p className="text-[#f0f4f8]/70 leading-relaxed">
-                  {feature.description}
+                  {t(feature.descriptionKey)}
                 </p>
 
                 {/* Hover Glow Effect */}

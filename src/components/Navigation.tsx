@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { useI18n } from '@/contexts/I18nContext';
+import LanguageSwitcher from './LanguageSwitcher';
+import { BANNER_HEIGHT } from './TopBanner';
 
 export default function Navigation() {
+  const { t } = useI18n();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -24,20 +28,23 @@ export default function Navigation() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
           ? 'bg-[#0a1128] shadow-lg'
           : 'bg-[#0a1128]/60 backdrop-blur-sm'
       }`}
+      style={{ top: BANNER_HEIGHT }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex-shrink-0">
-            <h1 className="text-2xl font-bold text-[#f0f4f8] tracking-wide">
-              SleepoverZz
-            </h1>
-          </div>
+          <button
+            onClick={() => scrollToSection('hero')}
+            className="flex-shrink-0 focus:outline-none focus:ring-2 focus:ring-[#b8a9ff]/50 focus:ring-offset-2 focus:ring-offset-[#0a1128] rounded"
+            aria-label="SleepoverZz – til forsiden"
+          >
+            <img src="/logo.png" alt="SleepoverZz" className="h-12 w-auto" />
+          </button>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
@@ -45,23 +52,21 @@ export default function Navigation() {
               onClick={() => scrollToSection('hero')}
               className="text-[#f0f4f8] hover:text-[#b8a9ff] transition-colors duration-200"
             >
-              Home
+              {t('nav.home')}
             </button>
             <button
               onClick={() => scrollToSection('products')}
               className="text-[#f0f4f8] hover:text-[#b8a9ff] transition-colors duration-200"
             >
-              Products
+              {t('nav.products')}
             </button>
             <button
-              onClick={() => scrollToSection('cta')}
+              onClick={() => scrollToSection('faq-section')}
               className="text-[#f0f4f8] hover:text-[#b8a9ff] transition-colors duration-200"
             >
-              Shop
+              {t('nav.faq')}
             </button>
-            <button className="bg-[#b8a9ff] text-[#0a1128] px-6 py-2 rounded-full font-semibold hover:bg-[#d4c9ff] transition-all duration-200 shadow-lg">
-              Cart (0)
-            </button>
+            <LanguageSwitcher />
           </div>
 
           {/* Mobile menu button */}
@@ -84,23 +89,23 @@ export default function Navigation() {
               onClick={() => scrollToSection('hero')}
               className="block w-full text-left text-[#f0f4f8] hover:text-[#b8a9ff] py-2 transition-colors"
             >
-              Home
+              {t('nav.home')}
             </button>
             <button
               onClick={() => scrollToSection('products')}
               className="block w-full text-left text-[#f0f4f8] hover:text-[#b8a9ff] py-2 transition-colors"
             >
-              Products
+              {t('nav.products')}
             </button>
             <button
-              onClick={() => scrollToSection('cta')}
+              onClick={() => scrollToSection('faq-section')}
               className="block w-full text-left text-[#f0f4f8] hover:text-[#b8a9ff] py-2 transition-colors"
             >
-              Shop
+              {t('nav.faq')}
             </button>
-            <button className="w-full bg-[#b8a9ff] text-[#0a1128] px-6 py-2 rounded-full font-semibold hover:bg-[#d4c9ff] transition-all duration-200 shadow-lg">
-              Cart (0)
-            </button>
+            <div className="py-2">
+              <LanguageSwitcher />
+            </div>
           </div>
         </div>
       )}

@@ -1,7 +1,19 @@
 import { useEffect, useState } from 'react';
+import { useI18n } from '@/contexts/I18nContext';
+
+const storyImages = ['/fullstack.png', '/Stacked.png'];
 
 export default function StorySection() {
+  const { t } = useI18n();
   const [isVisible, setIsVisible] = useState(false);
+  const [imageIndex, setImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setImageIndex((i) => (i + 1) % storyImages.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -51,44 +63,34 @@ export default function StorySection() {
           >
             <div className="inline-block mb-6">
               <span className="text-[#b8a9ff] text-sm font-semibold tracking-widest uppercase px-4 py-2 bg-[#b8a9ff]/10 rounded-full border border-[#b8a9ff]/30">
-                Our Story
+                {t('story.badge')}
               </span>
             </div>
 
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[#f0f4f8] mb-8 leading-tight">
-              Born from a Dream of <span className="text-[#b8a9ff]">Perfect Comfort</span>
+              {t('story.title')}
             </h2>
 
             <div className="space-y-6 text-[#f0f4f8]/80 text-lg leading-relaxed">
-              <p>
-                It started with a simple question: <span className="text-[#b8a9ff] font-semibold">Why can't everyday clothes feel like a warm hug?</span>
-              </p>
-
-              <p>
-                Late one night, wrapped in a blanket, scrolling through endless options that promised comfort but delivered disappointment, we decided to create something different. Something that would make you never want to leave the house—or at least make staying in feel like the best decision ever.
-              </p>
-
-              <p>
-                We spent months perfecting the fabric, the fit, the feel. Testing materials at 3 AM. Adjusting pocket sizes. Making sure every stitch contributed to that <span className="text-[#b8a9ff] font-semibold">cloud-like sensation</span> we were chasing.
-              </p>
-
-              <p className="text-[#b8a9ff] font-semibold text-xl">
-                The result? Hoodies that feel like a sleepover with your best friend—every single day.
-              </p>
+              <p>{t('story.paragraph1')}</p>
+              <p>{t('story.paragraph2')}</p>
+              <p>{t('story.paragraph3')}</p>
+              <p className="text-[#b8a9ff] font-semibold text-xl">{t('story.paragraph4')}</p>
+              <p>{t('story.paragraph5')}</p>
             </div>
 
             <div className="mt-10 flex flex-wrap gap-4">
               <div className="bg-[#1a2332]/60 backdrop-blur-sm rounded-2xl px-6 py-4 border border-[#b8a9ff]/20">
-                <div className="text-2xl font-bold text-[#b8a9ff]">2+ Years</div>
-                <div className="text-sm text-[#f0f4f8]/60">In Development</div>
+                <div className="text-2xl font-bold text-[#b8a9ff]">{t('story.yearsInDev')}</div>
+                <div className="text-sm text-[#f0f4f8]/60">{t('story.inDevelopment')}</div>
               </div>
               <div className="bg-[#1a2332]/60 backdrop-blur-sm rounded-2xl px-6 py-4 border border-[#b8a9ff]/20">
-                <div className="text-2xl font-bold text-[#b8a9ff]">50+</div>
-                <div className="text-sm text-[#f0f4f8]/60">Fabric Tests</div>
+                <div className="text-2xl font-bold text-[#b8a9ff]">{t('story.fabricTests')}</div>
+                <div className="text-sm text-[#f0f4f8]/60">{t('story.fabricTestsLabel')}</div>
               </div>
               <div className="bg-[#1a2332]/60 backdrop-blur-sm rounded-2xl px-6 py-4 border border-[#b8a9ff]/20">
-                <div className="text-2xl font-bold text-[#b8a9ff]">100%</div>
-                <div className="text-sm text-[#f0f4f8]/60">Passion Driven</div>
+                <div className="text-2xl font-bold text-[#b8a9ff]">{t('story.passionDriven')}</div>
+                <div className="text-sm text-[#f0f4f8]/60">{t('story.passionDrivenLabel')}</div>
               </div>
             </div>
           </div>
@@ -100,30 +102,37 @@ export default function StorySection() {
             }`}
           >
             <div className="relative">
-              {/* Main Image Container */}
-              <div className="relative rounded-3xl overflow-hidden border-4 border-[#b8a9ff]/30 shadow-2xl shadow-[#b8a9ff]/20">
-                <img
-                  src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80"
-                  alt="Cozy hoodie lifestyle"
-                  className="w-full h-[600px] object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a1128] via-transparent to-transparent opacity-60" />
+              {/* Billeder der roterer: fullstack + Stacked */}
+              <div className="relative z-0 rounded-3xl overflow-hidden border-4 border-[#b8a9ff]/30 shadow-2xl shadow-[#b8a9ff]/20 h-[600px] bg-[#1a2332]">
+                {storyImages.map((src, i) => (
+                  <img
+                    key={src}
+                    src={src}
+                    alt={i === 0 ? 'SleepoverZz – varme, hygge og komfort' : 'Omhyggeligt pakket – klar til dig'}
+                    className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
+                      i === imageIndex ? 'opacity-100 z-10' : 'opacity-0 z-0'
+                    }`}
+                  />
+                ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a1128] via-transparent to-transparent opacity-50 pointer-events-none z-10" />
               </div>
 
-              {/* Floating Stats Cards */}
-              <div className="absolute -top-6 -left-6 bg-[#1a2332] rounded-2xl p-6 border border-[#b8a9ff]/30 shadow-xl float-animation">
-                <div className="text-3xl font-bold text-[#b8a9ff] mb-1">10K+</div>
-                <div className="text-sm text-[#f0f4f8]/70">Cozy Nights</div>
+              {/* Floating Stats Cards – foran billeder */}
+              <div className="absolute -top-6 -left-6 z-20 bg-[#1a2332] rounded-2xl p-6 border border-[#b8a9ff]/30 shadow-xl float-animation">
+                <div className="text-3xl font-bold text-[#b8a9ff]">{t('story.cozyNights')}</div>
+                {t('story.cozyNightsLabel') && (
+                  <div className="text-sm text-[#f0f4f8]/70 mt-1">{t('story.cozyNightsLabel')}</div>
+                )}
               </div>
 
-              <div className="absolute -bottom-6 -right-6 bg-[#1a2332] rounded-2xl p-6 border border-[#b8a9ff]/30 shadow-xl float-animation" style={{ animationDelay: '1s' }}>
-                <div className="text-3xl font-bold text-[#b8a9ff] mb-1">∞</div>
-                <div className="text-sm text-[#f0f4f8]/70">Comfort Level</div>
+              <div className="absolute -bottom-6 -right-6 z-20 bg-[#1a2332] rounded-2xl p-6 border border-[#b8a9ff]/30 shadow-xl float-animation" style={{ animationDelay: '1s' }}>
+                <div className="text-3xl font-bold text-[#b8a9ff] mb-1">{t('story.comfortLevel')}</div>
+                <div className="text-sm text-[#f0f4f8]/70">{t('story.comfortLevelLabel')}</div>
               </div>
 
               {/* Decorative Elements */}
-              <div className="absolute top-1/2 -left-12 w-24 h-24 bg-[#b8a9ff] rounded-full blur-2xl opacity-30 animate-pulse" />
-              <div className="absolute bottom-1/4 -right-12 w-32 h-32 bg-[#001f54] rounded-full blur-2xl opacity-40 animate-pulse" style={{ animationDelay: '2s' }} />
+              <div className="absolute top-1/2 -left-12 z-10 w-24 h-24 bg-[#b8a9ff] rounded-full blur-2xl opacity-30 animate-pulse" />
+              <div className="absolute bottom-1/4 -right-12 z-10 w-32 h-32 bg-[#001f54] rounded-full blur-2xl opacity-40 animate-pulse" style={{ animationDelay: '2s' }} />
             </div>
           </div>
         </div>
